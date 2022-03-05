@@ -1,7 +1,9 @@
 Welcome to the springboot-maven-course-micro-svc wiki!
+
 #server1
 Jenkins Server  
------------------------
+----------------
+
 1.git installed
 2.java 11 installed
 3.apache maven installed
