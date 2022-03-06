@@ -139,6 +139,42 @@ stage("sonar quality check"){
 Now you can check sonarqube webhook and project last deliver pipeline
 ![image](https://user-images.githubusercontent.com/93207503/156905492-64b48d12-e3c8-42ab-8144-0ed64b1cf02e.png)
 ![image](https://user-images.githubusercontent.com/93207503/156905498-7989c189-e758-4cf1-906a-b05894e00d79.png)
+===========================
+after sonar step we need to add stages for docker image build and docker image push for ecr
+create iam user and store those credentials under jenkins credentials 
+for this we need to install a plugin call cloudbees aws credentials plugin
+![image](https://user-images.githubusercontent.com/93207503/156910418-f0ad9596-8795-480f-a87d-66592fbc68bb.png)
+Now create IAM user for for ec2containerregistery full access
+now you can add iam credentials using AWS Credentials 
+Now add amazon ecr plugin 
+![image](https://user-images.githubusercontent.com/93207503/156910456-a5ddf51f-a7eb-43ab-96e9-94ea2ce118df.png)
+you need to add docker related plugins as well.
+![image](https://user-images.githubusercontent.com/93207503/156910481-110ea548-43b1-4a6b-9e90-ce282d4344e5.png)
+Now you can add the environment credentials 
+you can create a repo on ECR you can use those details 
+environment {
+    registry = '137827796096.dkr.ecr.us-east-1.amazonaws.com/myrepo'
+    registryCredential = 'jenkins-ecr-credentials'
+    dockerImage = ''
+  }
+now you can add the stages
+     stage('Building image') {
+      steps{
+        script {
+          dockerImage = docker.build registry + ":$BUILD_NUMBER"
+        }
+      }
+    }
+    stage('Deploy image') {
+        steps{
+            script{
+                docker.withRegistry("https://"+registry,"ecr:us-east-1:"+registryCredential) {
+                    dockerImage.push()
+                }
+            }
+        }
+    }
+![image](https://user-images.githubusercontent.com/93207503/156910534-53562f40-2864-4a63-b472-e1fa05d14898.png)
 
 
 
