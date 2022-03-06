@@ -175,6 +175,7 @@ now you can add the stages
         }
     }
 ![image](https://user-images.githubusercontent.com/93207503/156910534-53562f40-2864-4a63-b472-e1fa05d14898.png)
+![image](https://user-images.githubusercontent.com/93207503/156910657-a2a2975f-e609-4985-8bbb-06f36ff72a8f.png)
 
 
 
