@@ -63,6 +63,89 @@ Manage Jenkins->Global Tool Configuration ->Maven
 ![image](https://user-images.githubusercontent.com/93207503/156904511-516ace03-7490-4461-b366-b5c9ccddbd16.png)
 Create Job 
 ![image](https://user-images.githubusercontent.com/93207503/156904561-72a0297f-e0a0-458e-9414-c883813d2c1b.png)
+![image](https://user-images.githubusercontent.com/93207503/156904650-60da8806-319e-4d42-8f5d-c837fe21188d.png)
+pipeline{
+    agent any
+    tools{
+        maven 'maven-3.8.4'
+    }
+    stages{
+        stage('checkout the code'){
+            steps{
+                git url:'https://github.com/bcreddydevops/springboot-maven-course-micro-svc.git', branch: 'master'
+            }
+        }
+        stage('build the code'){
+            steps{
+                sh 'mvn clean package'
+            }
+        }
+    }
+}
+
+#To Integrate Sonar server we need to install sonar and generate token 
+connect ubuntu server
+sudo apt-get update -y
+we can install sonar manual or through docker
+sudo apt-get install docker.io -y
+sudo su
+docker ps
+https://hub.docker.com/_/sonarqube
+sudo docker container run --name=sonarqubecontainer -p 9000:9000 --detach sonarqube:latest
+![image](https://user-images.githubusercontent.com/93207503/156904791-66d31bee-fbed-4f61-9867-3155ad9495a9.png)
+open port 9000 in security group for sonar
+admin/admin --you can reset password
+generate the jenkins sonar token and save
+![image](https://user-images.githubusercontent.com/93207503/156904873-9d429d8f-2a12-4780-93d8-66adcfd88b9c.png)
+we need to install sonarqube-scanner plugin for that we need to go manage jenkins-->manage jenkins-->plugins -->sonarqube-scanner 
+![image](https://user-images.githubusercontent.com/93207503/156904972-340b5424-25f6-495e-870b-9863ad090b80.png)]
+stage("Deploy to Sonar") {
+            steps{
+                withSonarQubeEnv(installationName: 'sonar-scanner', credentialsId: 'sonar-token') {
+                    sh "${ tool ("sonar-scanner")}/sonar-scanner -Dsonar.projectKey=hellospringboot -Dsonar.projectName=hellospringboot -Dsonar.sourceEncoding=UTF-8 -Dsonar.sources=src"
+                }
+            }
+        }
+
+#we need to create a webhook in sonarqube server with jenkins url
+http://54.174.35.128:8080/sonarqube-webhook/
+#we need to send response from sonar back to jenkins so that jenkins can decide whether to proceed further or fail the build
+Now we need to add sonar token in manage credentials 
+![image](https://user-images.githubusercontent.com/93207503/156905144-e2c0e0bc-9647-4d35-912a-4b17b633d973.png)
+We need to create sonar webhook  in sonarqube -->goto Administrator -->Configurations -->webhooks -->create
+![image](https://user-images.githubusercontent.com/93207503/156905292-679083a6-9c9f-4b26-be5e-53cca266dcb0.png)
+Now go to jenkins ->Configure System-->Sonarqube Server -->configure sonarqube server details
+![image](https://user-images.githubusercontent.com/93207503/156905344-7ed73310-32d6-4b0b-a53c-f709103071d3.png)
+Now you can add sonar stage in the pipeline 
+stage("sonar quality check"){
+            steps{
+                script{
+                    withSonarQubeEnv(installationName: 'sonarqube-9', credentialsId: 'jenkins-sonar-token') {
+                            sh 'mvn sonar:sonar '
+                    }
+
+                    timeout(time: 1, unit: 'HOURS') {
+                      def qg = waitForQualityGate()
+                      if (qg.status != 'OK') {
+                           error "Pipeline aborted due to quality gate failure: ${qg.status}"
+                      }
+                    }
+
+                }  
+            }
+        }
+![image](https://user-images.githubusercontent.com/93207503/156905514-e9b1b7ed-85c0-40de-ac33-5218a6c8e9e7.png)
+
+Now you can check sonarqube webhook and project last deliver pipeline
+![image](https://user-images.githubusercontent.com/93207503/156905492-64b48d12-e3c8-42ab-8144-0ed64b1cf02e.png)
+![image](https://user-images.githubusercontent.com/93207503/156905498-7989c189-e758-4cf1-906a-b05894e00d79.png)
+
+
+
+
+
+
+
 
 
 
