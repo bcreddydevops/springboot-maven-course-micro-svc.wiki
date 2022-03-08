@@ -194,6 +194,10 @@ Go to SES -->Dashboard -->SMTP Settings -->create smtp credentials -->create IAM
 Now we have to configure smtp credentials in jenkins 
 Manage Jenkins -->configure system -->E-mail Notification-->provide the details 
 ![image](https://user-images.githubusercontent.com/93207503/157139406-b5a83d73-ea09-4f20-b244-a3510a93c7d4.png)
+![image](https://user-images.githubusercontent.com/93207503/157139854-7d03e8d4-a443-4bf9-8837-9813e9791815.png)
+![image](https://user-images.githubusercontent.com/93207503/157139984-3f54d46d-5374-43a0-9d0e-e1332a30c12b.png)
+![image](https://user-images.githubusercontent.com/93207503/157140057-b6c8320d-9cfc-4679-a24f-3b888149a07d.png)
+
 
 
 
