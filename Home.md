@@ -197,6 +197,17 @@ Manage Jenkins -->configure system -->E-mail Notification-->provide the details
 ![image](https://user-images.githubusercontent.com/93207503/157139854-7d03e8d4-a443-4bf9-8837-9813e9791815.png)
 ![image](https://user-images.githubusercontent.com/93207503/157139984-3f54d46d-5374-43a0-9d0e-e1332a30c12b.png)
 ![image](https://user-images.githubusercontent.com/93207503/157140057-b6c8320d-9cfc-4679-a24f-3b888149a07d.png)
+![image](https://user-images.githubusercontent.com/93207503/157140583-35f93643-abdf-4981-bd5b-940bf059d41d.png)
+
+Now you add add post build action stage in the pipeline 
+post {
+        success {
+            mail bcc: '', body: 'Pipeline finsihed successfully', cc: '', from: 'bcreddydevops@gmail.com', replyTo: '', subject: 'The Pipeline success', to: 'bcreddydevops@gmail.com'
+        }
+        failure {  
+            mail bcc: '', body: 'Pipeline failed', cc: '', from: 'bcreddydevops@gmail.com', replyTo: '', subject: 'The Pipeline failed', to: 'bcreddydevops@gmail.com'
+         } 
+    }
 
 
 
