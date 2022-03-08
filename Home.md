@@ -177,6 +177,24 @@ now you can add the stages
 ![image](https://user-images.githubusercontent.com/93207503/156910534-53562f40-2864-4a63-b472-e1fa05d14898.png)
 ![image](https://user-images.githubusercontent.com/93207503/156910657-a2a2975f-e609-4985-8bbb-06f36ff72a8f.png)
 
+######################################################################################
+Integration with SES 
+if we want to notify someone about success or failure abt this pipeline we need have email notification as well
+as we are using aws stack we are going to integrate amazon SES with jenkins insteadof gmail smtp server
+or in office we can integrate with outlook as well
+
+#Go to Amazon SES -->create identity -->Email Address -->provide email address -->create
+You will get a email from aws you have to accept it 
+![image](https://user-images.githubusercontent.com/93207503/157137462-b2884515-029e-429c-9816-fe047aff8e59.png)
+we need to create smtp credentials for amazon simple email service
+
+Go to SES -->Dashboard -->SMTP Settings -->create smtp credentials -->create IAM user credentials -->provide any iam user name -->create 
+![image](https://user-images.githubusercontent.com/93207503/157138210-358f028d-026f-4858-9060-adae2a672f7d.png)
+
+Now we have to configure smtp credentials in jenkins 
+Manage Jenkins -->configure system -->E-mail Notification-->provide the details 
+![image](https://user-images.githubusercontent.com/93207503/157139406-b5a83d73-ea09-4f20-b244-a3510a93c7d4.png)
+
 
 
 
