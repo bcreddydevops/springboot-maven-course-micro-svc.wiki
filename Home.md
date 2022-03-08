@@ -209,6 +209,11 @@ post {
          } 
     }
 
+Now you have to receive e mails 
+![image](https://user-images.githubusercontent.com/93207503/157146574-abbb8a8e-e823-4fcd-99ab-927ec0a2615b.png)
+![image](https://user-images.githubusercontent.com/93207503/157146636-e9bfd43d-b118-43ca-9be0-5e55fe163e0a.png)
+
+If you not receive mails inbox check in spam folder 
 
 
 
