@@ -29,6 +29,18 @@ add this into
 now check the connectivity 
 ansible -m ping dev-servers
 ![image](https://user-images.githubusercontent.com/93207503/157356811-0c4e2179-6751-4393-8894-cda8bc717c68.png)
+https://docs.ansible.com/ansible/2.5/modules/docker_container_module.html
+To Run docker container module on ansible we need to install pyton ansible server
+apt-get install python
+python -V
+apt install python3-pip
+pip install docker-py
+apt  install docker.io -y
+docker --version
 
+Now create create a role ec2containerregistry and attach to dev_server
+select Dev server ->actions->modify iam -->attach and save
+1.first we need to login to amazon ecr repo
+2.then we need to create a container
 
 
